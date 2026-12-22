@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>District Heat Twin · 智慧供热数字孪生</title><style>/*STYLE*/</style></head>
+<body>
+<header>
+<div class="brand">智慧供热数字孪生</div>
+<nav id="nav" aria-label="供热系统"></nav>
+<div class="right"><button id="tourBack" data-go="guide" aria-haspopup="dialog">场景导览</button><button id="panelBtn" data-go="panelToggle" aria-controls="info" aria-expanded="true">收起信息</button><button data-go="fullscreen" id="fs" aria-label="切换全屏"></button></div>
+</header>
+<main><section id="stage" aria-label="供热三维场景">
+<div class="sceneHead"><div id="crumbs"></div><div id="modes"></div></div>
+<div id="viewport"><canvas id="scene" tabindex="0" aria-label="可操作的供热三维模型，拖动旋转，滚轮缩放"></canvas><canvas id="optics"></canvas><canvas id="moving"></canvas><div id="labels"></div></div>
+<div id="thermalKey" hidden></div><div id="focus"></div><div id="tools"></div>
+<div id="wayfinder" role="region" aria-label="场景导览" hidden></div>
+<div class="bottom"><button id="immersive" data-go="immersive" aria-pressed="false">沉浸观看</button><div id="legend"></div><button id="readout" data-go="reset" title="恢复默认机位"></button></div>
+<div id="status" role="status" hidden></div></section>
+<aside id="info" aria-label="场景信息"><div class="panelHead"><span id="panelName">场景信息</span><button data-go="panelToggle" aria-label="收起信息面板" title="收起信息面板">收起</button></div><div id="panel"></div></aside></main>
+<dialog id="dialog"></dialog>
+<noscript>请允许浏览器执行本地脚本后打开。</noscript>
+<script>/*APP*/</script></body></html>

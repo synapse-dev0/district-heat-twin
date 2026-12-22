@@ -1,0 +1,9 @@
+node_modules/
+dist/
+render/*.mesh
+render/*.json
+render/*.cjs
+render/*.blend*
+.env*
+*.log
+.DS_Store

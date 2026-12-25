@@ -1,4 +1,5 @@
-import {hues,level,siteOf} from './dispatch.js'
+import {hues,level,siteOf,units} from './dispatch.js'
+import {en,t} from './i18n.js'
 import {P,V,C,World} from './geo.js'
 const {ink,dark,steel,ice,paper,gray,green,blue,hot,cold,brass}=C
 const block=(w,c,p,s)=>w.box(c,...p,...s)
@@ -407,11 +408,11 @@ export function city(s,state){
  publicUse(w,-39,-259,.194,0);publicUse(w,251,-224,.37,1);publicUse(w,273,-122,.436,2)
  siteContext(w,r);urban(w)
  if(w.holo)tubes(w,s,false)
- w.tag('热电厂','source',[-309,46,-141],'source','',-12,-28)
- w.tag('01  换热站','station',[2,9,6],'main','',14,-28)
- w.tag('示范小区','block',[72,25,103],'','',10,-31)
- w.tag('02  换热站','station2',[-91,11,-212],'minor','',-20,-26)
- w.tag('03  换热站','station3',[207,8,-140],'minor','',20,-19)
+ w.tag(t('热电厂','Heat plant'),'source',[-309,46,-141],'source','',-12,-28)
+ w.tag(t('01  换热站','Substation 01'),'station',[2,9,6],'main','',14,-28)
+ w.tag(t('示范小区','Demo block'),'block',[72,25,103],'','',10,-31)
+ w.tag(t('02  换热站','Substation 02'),'station2',[-91,11,-212],'minor','',-20,-26)
+ w.tag(t('03  换热站','Substation 03'),'station3',[207,8,-140],'minor','',20,-19)
  if(thermal){
   w.tags=[]
   w.at.set(50,15,-5);w.dist=700;w.elev=.75
@@ -424,10 +425,10 @@ export function city(s,state){
   w.tags=[]
   for(let [i,[x,z]] of [[-298,-132],[2,6],[111,121],[103,-126]].entries()){
    let feat=[-48,149,-21];w.pipe(green,[[x,11,z],[x,92,z],feat],.86,1)
-   w.tag(['热源负荷','站点运行','居民室温','气象预报'][i],'arch'+i,[x,92,z],'','',0,-18)
+   w.tag((en?['Heat source load','Substation ops','Indoor temps','Weather forecast']:['热源负荷','站点运行','居民室温','气象预报'])[i],'arch'+i,[x,92,z],'','',0,-18)
   }
   w.round(0x167e74,-48,149,-21,58,14,31,1.6)
-  w.tag('预测与调控模型','arch4',[-48,149,-21],'main','',0,-22)
+  w.tag(t('预测与调控模型','Forecast & control model'),'arch4',[-48,149,-21],'main','',0,-22)
  }
  return w
 }
@@ -437,8 +438,8 @@ export function courtyard(s,state){
  w.box(snow,0,-.532,0,1300,1,1300,0,'snow')
  for(let i=0;i<3;i++){
   w.hit='room'+i;building(w,14+i*23,-4,8,22.89,0,3,r,2,s.layer==='温度'?band(state.zone[i],s.cfg.target):null);w.hit=null
-  w.tag(['一单元','二单元','三单元'][i],'room'+i,[14+i*23,23.4,3],s.unit===i?'main':'','unit'+i,0,-27)
-  if(w.holo)w.tag('支路流量','unit'+i,[14+i*23,1,14],'minor','flow'+i,6,20)
+  w.tag(units[i],'room'+i,[14+i*23,23.4,3],s.unit===i?'main':'','unit'+i,0,-27)
+  if(w.holo)w.tag(t('支路流量','Branch flow'),'unit'+i,[14+i*23,1,14],'minor','flow'+i,6,20)
  }
  for(let j=0;j<6;j++)for(let i=0;i<5;i++)building(w,-91+64*i+j*5,-62-j*53,8+Math.floor(r()*11),45,.09*j,Math.floor(r()*4),r,j<2?1:0)
  for(let j of [-1,1])building(w,37+j*67,13,10,47,-j*.43,2,r,1)

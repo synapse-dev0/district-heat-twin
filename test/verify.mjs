@@ -299,3 +299,76 @@ ok.deepEqual([...seen],trip.map(b=>b.title));ok.equal(phase(),'done')
 check('模拟汇总');click('toggleTour');tick();ok.equal(phase(),'moving')
 click('stopTour');ok(get('wayfinder').hidden)
 console.log('Completed all 17 stops and restarted, OK')
+
+// --- English UI & zero-CJK scan ---
+{
+ const {document:doc2,Event:Ev2}=parseHTML(html)
+ const g2=id=>doc2.getElementById(id),q2=s=>doc2.querySelector(s)
+ const c2=createCanvas(1140,590),o2=createCanvas(1140,590),m2=createCanvas(1140,590),qNext=[]
+ let t2=0
+ g2('scene').getContext=k=>k==='2d'?c2.getContext('2d'):null
+ g2('optics').getContext=()=>o2.getContext('2d')
+ g2('moving').getContext=()=>m2.getContext('2d')
+ Object.defineProperty(g2('viewport'),'clientWidth',{get:()=>g2('info').hidden?1140:940})
+ Object.defineProperty(g2('viewport'),'clientHeight',{value:590})
+ g2('viewport').getBoundingClientRect=()=>({top:66,left:0,width:g2('viewport').clientWidth,height:590})
+ g2('thermalKey').getBoundingClientRect=()=>({top:520,left:250,right:690,bottom:640,width:440,height:120})
+ const dlg2=g2('dialog');dlg2.showModal=()=>dlg2.open=true;dlg2.close=()=>dlg2.open=false
+ const sv2=new Map()
+ const rt2={Math,Float32Array,Int32Array,Uint32Array,Uint8Array,document:doc2,AbortController,AbortSignal,console,performance,atob,Blob,URL,URLSearchParams,TextEncoder,TextDecoder,DOMException,ImageData:global.ImageData,crypto:global.crypto,clearTimeout,setTimeout,requestAnimationFrame(fn){qNext.push(fn)},cancelAnimationFrame(){},location:{search:'?lang=en',href:'file:///index.html?lang=en'},navigator:{language:'en-US'},localStorage:{getItem(k){return sv2.get(k)},setItem(k,v){sv2.set(k,v)}}}
+ rt2.window=rt2;rt2.self=rt2
+ Function(...Object.keys(rt2),q2('script').textContent)(...Object.values(rt2))
+ const tk=(ms=600)=>{t2+=ms;for(const cb of qNext.splice(0))cb(t2)}
+ const cl=id=>{const el=q2('[data-go="'+id+'"]');ok(el,'EN missing button '+id);el.click()}
+ const inp=(k,v)=>{const el=q2('[data-key="'+k+'"]');ok(el,'EN missing '+k);el.value=String(v);el.dispatchEvent(new Ev2('input',{bubbles:true}))}
+ const noCJK=label=>{
+  const h=doc2.querySelector('header')
+  const parts=[h.textContent.replace(g2('langBtn').textContent,''),g2('stage').textContent,g2('info').textContent,dlg2.open?dlg2.textContent:'']
+  for(const p of parts){
+   const hit=p.match(/[\u4e00-\u9fff]+/g)
+   ok(!hit,'EN CJK leak in '+label+': '+(hit||[]).join(','))
+   ok(!/NaN|undefined/.test(p),'EN NaN/undefined in '+label)
+  }
+  for(const el of doc2.querySelectorAll('[title],[aria-label]')){
+   if(el.id==='langBtn')continue
+   const v=(el.getAttribute('title')||'')+' '+(el.getAttribute('aria-label')||'')
+   const hit=v.match(/[\u4e00-\u9fff]+/g)
+   ok(!hit,'EN CJK attr in '+label+' ('+el.id+'): '+(hit||[]).join(','))
+  }
+ }
+ tk()
+ ok.equal(doc2.documentElement.lang,'en')
+ ok.equal(g2('langBtn').textContent,'中文')
+ ok(g2('panel').textContent.includes('Heating overview'))
+ ok(g2('panel').textContent.includes('9 buildings outside target'))
+ noCJK('overview')
+ cl('ops');tk();ok(g2('panel').textContent.includes('Building temperature control'));noCJK('ops-list')
+ cl('home22');tk();ok(g2('panel').textContent.includes('Building 23'));noCJK('b23-detail')
+ cl('opsCut');tk();noCJK('b23-cutaway');cl('opsCut');tk()
+ cl('suggest');cl('runPlan');tk();inp('planSeek',72);tk();ok(g2('planTime').textContent==='18:00');noCJK('b23-1800-proposed')
+ cl('planBefore');tk();noCJK('b23-1800-current')
+ cl('planAfter');inp('planSeek',80);tk();noCJK('b23-2000')
+ cl('reviewPlan');tk();ok(dlg2.open);noCJK('review-dialog')
+ cl('confirmPlan');tk();ok(g2('panel').textContent.includes('Simulated change applied'));noCJK('receipt')
+ cl('opsLog');tk();noCJK('ops-log')
+ cl('ops');cl('opsHelp');tk();noCJK('ops-help');cl('close')
+ cl('ops');cl('home22');cl('sim');tk();noCJK('cold-snap-sim')
+ cl('station');tk();noCJK('substation')
+ cl('block');tk();noCJK('block')
+ cl('room');tk();noCJK('room')
+ cl('agent');tk();noCJK('agent')
+ for(let j=0;j<4;j++){cl('ask'+j);tk();noCJK('agent-ask'+j);if(j<3){cl('agent');tk()}}
+ cl('more');tk();noCJK('more-menu');cl('close')
+ cl('arch');tk();noCJK('arch')
+ cl('prediction');tk();noCJK('prediction')
+ cl('history');tk();ok(g2('panel').textContent.includes('Virtual Loop A'));noCJK('history')
+ cl('balance');tk();noCJK('balance')
+ cl('results');tk();noCJK('results')
+ cl('help');tk();noCJK('help')
+ cl('method');tk();noCJK('method');cl('close')
+ cl('city');cl('station2');tk();noCJK('station2');cl('close')
+ cl('guide');tk();noCJK('tour-stop-0')
+ cl('tourMenu');tk();noCJK('tour-menu');cl('close')
+ cl('stopTour');tk()
+ console.log('English UI: all views, dialogs, prompts, attributes and tour passed zero-CJK check')
+}

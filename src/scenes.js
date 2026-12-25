@@ -1,6 +1,8 @@
 import {World,C} from './geo.js'
 import {city,band,courtyard,floorCount} from './city.js'
 import {shots} from '../render/shots.js'
+import {units} from './dispatch.js'
+import {t} from './i18n.js'
 const {ink,dark,steel,ice,paper,gray,hot,cold}=C
 
 // The station is a close view of the district. Its four connections share
@@ -10,9 +12,9 @@ function station(s,a){
  const [,target,angle,elev,dist,fov]=shots.station
  w.at.fromArray(target);Object.assign(w,{angle,elev,dist,fov,baked:'station'})
  w.tags=[]
- w.tag('01 换热站','site0',[2,8.55,6],'main',s.pane==='history'?'':'ts',0,-33)
- if(!w.holo||s.pipeFocus!=='secondary')w.tag('一次网','source',[-16,.3,26.36],'source','',-10,-23)
- if(!w.holo||s.pipeFocus!=='primary')w.tag('二次网','block',[16.85,.3,28],'','',13,-23)
+ w.tag(t('01 换热站','Substation 01'),'site0',[2,8.55,6],'main',s.pane==='history'?'':'ts',0,-33)
+ if(!w.holo||s.pipeFocus!=='secondary')w.tag(t('一次网','Primary loop'),'source',[-16,.3,26.36],'source','',-10,-23)
+ if(!w.holo||s.pipeFocus!=='primary')w.tag(t('二次网','Secondary loop'),'block',[16.85,.3,28],'','',13,-23)
  return w
 }
 function blockScene(s,a){
@@ -46,8 +48,8 @@ function blockScene(s,a){
    w.pipe(k<0?hot:cold,[[dx,.44,4.72+k*.23],[dx,.44,1.24],[dx,10.94+rise,1.24]],.089,-k)
    for(let j=0;j<floors;j++)w.pipe(k<0?hot:cold,[[dx,.49+j*1.391,1.24],[x+k*1.93,.49+j*1.391,1.24],[x+k*1.93,.49+j*1.391,.61]],.055)
   }
-  w.tag(['一单元','二单元','三单元'][i],'room'+i,[x,11.59+rise,z],s.unit===i?'main':'','unit'+i,i===2?8:0,-29)
-  w.tag('支路流量','unit'+i,[x,.49,2.81],'minor','flow'+i,6,19)
+  w.tag(units[i],'room'+i,[x,11.59+rise,z],s.unit===i?'main':'','unit'+i,i===2?8:0,-29)
+  w.tag(t('支路流量','Branch flow'),'unit'+i,[x,.49,2.81],'minor','flow'+i,6,19)
  }
  w.hit='station'
  for(let k of [-1,1])w.pipe(k<0?hot:cold,[[-9.8,.44,4.72+k*.23],[6.36,.44,4.72+k*.23]],.174,-k,true)
@@ -79,8 +81,8 @@ function room(s,a){
  w.box(wood,-4.88,.398,-.34,.46,.622,2.8)
  w.box(ink,-4.86,1.485,-.34,.093,1.31,2.436)
  w.box(0x435969,-4.8,1.485,-.34,.046,1.22,2.33)
- w.tag('室温','unit'+s.unit,[-1.89,1.12,.15],'main','unit'+s.unit,-15,-41)
- w.tag('查看单元','block',[3.46,1.05,1.74],'','',9,-33)
+ w.tag(t('室温','Indoor temp'),'unit'+s.unit,[-1.89,1.12,.15],'main','unit'+s.unit,-15,-41)
+ w.tag(t('查看单元','View units'),'block',[3.46,1.05,1.74],'','',9,-33)
  return w
 }
 export function makeWorld(s,a){

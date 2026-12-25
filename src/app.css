@@ -159,13 +159,14 @@ header{height:66px;gap:16px;padding:0 var(--pad);border-bottom:1px solid #132f3f
 nav{gap:clamp(13px,1.84vw,42px)}
 nav button{font-size:14px}
 .right{gap:10px;flex-shrink:0}
-#tourBack,#panelBtn,#fs{font-size:13px;font-weight:550;line-height:1;min-height:36px;border-radius:8px;padding:0 13px}
+#tourBack,#panelBtn,#langBtn,#fs{font-size:13px;font-weight:550;line-height:1;min-height:36px;border-radius:8px;padding:0 13px}
 #tourBack{background:#103747;color:white}
 #tourBack.active{background:#006d5e}
 #tourBack:hover{background:#00826e}
 #tourBack svg:last-child{width:14px}
-#panelBtn,#fs{border:1px solid #d9e3e8;background:white}
-#panelBtn:hover,#fs:hover{background:#ecf5f4}
+#panelBtn,#langBtn,#fs{border:1px solid #d9e3e8;background:white}
+#panelBtn:hover,#langBtn:hover,#fs:hover{background:#ecf5f4}
+#langBtn{padding:0 11px;font-weight:600}
 #fs{width:36px;padding:0}
 #viewport{inset:0}
 #scene:focus-visible{outline:3px solid #62ceaf;outline-offset:-3px}
@@ -483,3 +484,39 @@ button.buildingRow:hover{background:#f3f9f8}
 #planSeek{height:20px;margin:0;width:auto;appearance:none;background:linear-gradient(90deg,#5ce2c2 var(--progress),#7894a8a1 var(--progress)) no-repeat center / 100% 4px}
 #planSeek::-webkit-slider-thumb{appearance:none;height:14px;width:14px;border-radius:50%;background:#fff;border:3px solid #5ce2c2}
 @media(max-width:1120px){.planTrial{padding:10px 11px}.planTrial .spread{font-size:11px}}
+/* English UI width adjustments (scoped so Chinese layout stays unchanged) */
+html[lang="en"] #thermalKey.planBar{width:min(468px,calc(100% - 42px))}
+html[lang="en"] #panel h2{font-size:19px}
+html[lang="en"] .opsSummary .spread>small{white-space:nowrap}
+html[lang="en"] .hCounts button{font-size:11px;gap:2px}
+html[lang="en"] .hCounts b{font-size:17px;margin-left:3px}
+html[lang="en"] .buildingRow{grid-template-columns:minmax(108px,1fr) 52px 62px 14px}
+html[lang="en"] .sites>div,html[lang="en"] .sites button{grid-template-columns:1.1fr 1.15fr 1fr 1fr}
+html[lang="en"] .keybands{gap:12px}
+html[lang="en"] .planTop strong{white-space:nowrap}
+html[lang="en"] .listFilter select{max-width:56%}
+html[lang="en"] .valSlider span{min-width:44px}
+html[lang="en"] .confirmGrid{grid-template-columns:1fr 1fr 1fr 1.85fr}
+html[lang="en"] .planBar .segment button{padding:6px 8px}
+@media(max-width:1360px){
+ html[lang="en"] header{padding:0 14px;gap:10px}
+ html[lang="en"] .brand{font-size:16px;letter-spacing:.02em}
+ html[lang="en"] nav{gap:12px}
+ html[lang="en"] nav button{font-size:13px;gap:5px}
+ html[lang="en"] #tourBack,html[lang="en"] #panelBtn,html[lang="en"] #langBtn{padding:0 9px;font-size:12px;min-height:33px}
+ html[lang="en"] #fs{width:33px;min-height:33px}
+ html[lang="en"] .right{gap:6px}
+}
+@media(max-width:1180px){
+ html[lang="en"] nav button svg{display:none}
+ html[lang="en"] nav{gap:11px}
+}
+@media(max-width:1020px){
+ html[lang="en"] #tourBack,html[lang="en"] #panelBtn,html[lang="en"] #langBtn{padding:0 7px;font-size:11px}
+}
+@media(max-width:920px){
+ html[lang="en"] #langBtn{min-height:31px;font-size:11px;padding:0 8px}
+}
+@media(max-width:600px){
+ html[lang="en"] #langBtn{padding:0 6px;font-size:11px}
+}

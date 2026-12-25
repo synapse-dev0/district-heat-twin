@@ -24,6 +24,10 @@ npm run build
 
 用桌面版 Chrome 或 Edge 打开生成的 `dist/index.html`。复制这一个文件即可离线运行，无需服务器、地图密钥或外部模型服务。推荐启用 WebGL 2。软件渲染模式下仍可操作，帧率会受到 CPU 性能影响。
 
+右上角的 `EN / 中文` 按钮可切换界面语言（选择会保存在当前浏览器），也可在打开时加上 `?lang=en` 或 `?lang=zh` 参数。
+
+*English UI: click **EN** in the top-right corner, or open `dist/index.html?lang=en`.*
+
 ## 试一次调控
 
 1. 打开「运行管控」，在三维地图或告警列表中选择 **23 号楼**。蓝色表示偏冷，橙色表示偏热，绿色表示落在模拟目标范围内。

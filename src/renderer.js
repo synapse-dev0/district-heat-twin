@@ -7,6 +7,7 @@ import {travel,smooth} from './trip.js'
 import {buildScene,project} from './draw.js'
 import {software} from './software.js'
 import {clip,f} from './model.js'
+import {deg,t} from './i18n.js'
 export function renderView(host,canvas,labels,act,interrupt){
  let rig,projector,follow=null,joining=null,renderer,scene,w,camera,materials,s,a,oldW=0,oldH=0,dirty=true,ctrl={},drag=null,labelsOn=true
  const fx=document.getElementById('optics'),moving=document.getElementById('moving')
@@ -35,7 +36,7 @@ export function renderView(host,canvas,labels,act,interrupt){
   rig=lightRig(renderer)
  }catch(e){renderer=null;document.body.classList.add('cpu')}
  const hint=document.getElementById('readout')
- const rendererMode=renderer?'实时三维':'软件三维'
+ const rendererMode=renderer?t('实时三维','Live 3D'):t('软件三维','Software 3D')
  function heatLabel(t){
   const id=Number(t.id.slice(4)),r=s.thermal.rows[id]
   t.el.classList.toggle('picked',id===s.highlight)
@@ -43,10 +44,10 @@ export function renderView(host,canvas,labels,act,interrupt){
   t.el.style.setProperty?.('--tone',hues[r.kind])
   t.el.style.setProperty?.('--text',['#a3d5ff','#73f4d6','#ffb18c'][r.kind])
   t.val.textContent=f(r.value)+'°'
-  t.el.querySelector('button').setAttribute?.('aria-label',buildingName(id)+' '+f(r.value)+' ℃ '+kinds[r.kind])
+  t.el.querySelector('button').setAttribute?.('aria-label',buildingName(id)+' '+f(r.value)+' '+deg+' '+kinds[r.kind])
  }
- const tagVal=t=>t.type==='therm'?'':!t.desc?'':t.desc==='ts'?'模拟供水 '+f(a.ts)+' ℃':t.desc==='mean'?f(a.mean)+' ℃':
-  t.desc.startsWith('flow')?f(a.flow[+t.desc.at(-1)])+' t/h':f(a.zone[+t.desc.at(-1)])+' ℃'
+ const tagVal=t_=>t_.type==='therm'?'':!t_.desc?'':t_.desc==='ts'?t('模拟供水 ','Sim. supply ')+f(a.ts)+' '+deg:t_.desc==='mean'?f(a.mean)+' '+deg:
+  t_.desc.startsWith('flow')?f(a.flow[+t_.desc.at(-1)])+' t/h':f(a.zone[+t_.desc.at(-1)])+' '+deg
  function set(state,frame,reset=true){
   s=state;a=frame;joining=null;point=null
   projector?.dispose();projector=null

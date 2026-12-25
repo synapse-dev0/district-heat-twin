@@ -1,12 +1,13 @@
 // Each residential footprint has an independent, synthetic heat-loss factor.
 // Ordering follows the housing geometry. The three parallel branches share a supply temperature.
 import {forecast,defaults} from './model.js'
+import {en} from './i18n.js'
 export const offsets=[-13,-6,5,12,0,2,16,6,-3,-14,-10,3,1,14,4,-4,-17,0,6,10,2,-6,20]
 export const siteOf=i=>i<6?1:i<13?2:0
-export const buildingName=i=>String(i+1).padStart(2,'0')+' 号楼'
-export const stationName=i=>'0'+(siteOf(i)+1)+' 换热站'
-export const units=['一单元','二单元','三单元']
-export const kinds=['偏冷','适温','偏热']
+export const buildingName=i=>en?'Building '+String(i+1).padStart(2,'0'):String(i+1).padStart(2,'0')+' 号楼'
+export const stationName=i=>en?'Substation 0'+(siteOf(i)+1):'0'+(siteOf(i)+1)+' 换热站'
+export const units=en?['Unit 1','Unit 2','Unit 3']:['一单元','二单元','三单元']
+export const kinds=en?['Too cold','In range','Too warm']:['偏冷','适温','偏热']
 export const hues=['#2488ff','#14c79f','#ff7939']
 export const now=64, later=80
 export const round=v=>Number(v.toFixed(1))
